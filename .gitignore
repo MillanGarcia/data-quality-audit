@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Rebuilt deterministically by src/build_dataset.py / the notebook
+data/generated/
+data/processed/

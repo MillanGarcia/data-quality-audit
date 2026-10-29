@@ -1,0 +1,17 @@
+dimension,check,value_pct,threshold_pct,status
+Completeness,email null %,2.63,1.0,FAIL
+Completeness,dni null %,0.88,0.0,FAIL
+Completeness,'unknown' placeholders in job/education %,4.45,5.0,PASS
+Uniqueness,exact duplicate rows %,0.33,0.0,FAIL
+Uniqueness,duplicate customer_id %,0.33,0.0,FAIL
+Uniqueness,duplicate normalised DNI %,0.99,0.0,FAIL
+Validity,invalid email %,0.55,0.5,FAIL
+Validity,invalid phone %,0.44,0.5,PASS
+Validity,invalid DNI %,0.33,0.0,FAIL
+Validity,invalid IBAN checksum %,0.26,0.0,FAIL
+Validity,age outside 18-100 %,0.07,0.0,FAIL
+Validity,signup_date non-ISO or unparseable %,0.66,0.0,FAIL
+Validity,signup_date in the future %,0.09,0.0,FAIL
+Consistency,categorical values outside domain %,0.44,0.0,FAIL
+Consistency,previously contacted with unknown outcome %,0.01,0.0,FAIL
+Privacy,free-text notes containing PII %,1.97,0.0,FAIL
