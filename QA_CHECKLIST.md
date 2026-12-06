@@ -1,6 +1,6 @@
 # Data Quality QA Checklist
 
-Reusable checklist for reviewing a tabular customer / business dataset before it is used for analytics or AI model training. The automated version of the checks marked ⚙ is `run_qa_checklist()` in the notebook (section 11); results are exported to `reports/qa_checklist_results.csv`.
+Reusable checklist for reviewing a tabular customer / business dataset before it is used for analytics or AI model training. The automated version of the checks marked ⚙ is `run_qa_checklist()` in `src/dq_audit.py`, run in the notebook (section 11); results are exported to `reports/qa_checklist_results.csv`.
 
 ## 1. Intake & profiling
 - [ ] Source, owner, extraction date and row count are documented and match the delivery note

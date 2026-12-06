@@ -1,5 +1,7 @@
 # Customer Data Quality Audit
 
+[![tests](https://github.com/MillanGarcia/data-quality-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/MillanGarcia/data-quality-audit/actions/workflows/tests.yml)
+
 End-to-end **data quality review** of a 45,661-record customer dataset (banking CRM), in Python: profiling, completeness, duplicate detection with fuzzy record matching, outlier analysis, format and business-rule validation, **PII detection and anonymisation**, and a prioritised **issue log**. It follows the workflow a Data Quality / Data Reviewer would apply before data is used for analytics or **AI model training**.
 
 ➡️ **[Open the notebook](notebooks/data_quality_audit.ipynb)** (all outputs rendered on GitHub)
@@ -56,7 +58,9 @@ The generation is deterministic (`seed=42`): `python src/build_dataset.py` rebui
 ├── notebooks/data_quality_audit.ipynb   # the audit (executed, with outputs)
 ├── src/
 │   ├── dq_checks.py                     # reusable validators, PII patterns, masking/pseudonymisation
+│   ├── dq_audit.py                      # dataset-level rules used by the notebook (duplicates, outliers, business rules, checklist)
 │   └── build_dataset.py                 # builds the dataset: UCI + synthetic PII + injected defects
+├── tests/                               # pytest suite (run in CI on every push)
 ├── data/raw/bank-full.csv               # original UCI file
 ├── reports/
 │   ├── issue_log.csv / issue_log.md     # prioritised issue log
@@ -64,7 +68,8 @@ The generation is deterministic (`seed=42`): `python src/build_dataset.py` rebui
 │   ├── qa_checklist_results.csv         # PASS/FAIL results of the automated checklist
 │   └── figures/
 ├── QA_CHECKLIST.md                      # reusable QA checklist
-└── requirements.txt
+├── requirements.txt
+└── requirements-dev.txt                 # requirements + pytest
 ```
 
 `data/generated/` (audit input and ground truth) and `data/processed/` (anonymised output) are recreated when the notebook runs.
@@ -87,6 +92,25 @@ The first run generates `data/generated/crm_customers.csv` automatically. To re-
 ```bash
 jupyter nbconvert --to notebook --execute --inplace notebooks/data_quality_audit.ipynb
 ```
+
+## Testing
+
+The validation rules are covered by a **pytest** suite (184 tests) that runs on every push via GitHub Actions.
+
+| File | What it checks |
+|---|---|
+| `test_identifiers.py` | DNI/NIE and IBAN checksums with equivalence partitions and boundary values: valid values, wrong check letter / check digits, lengths one below and one above the limit, wrong prefix or country, empty and null input |
+| `test_business_rules.py` | Each business rule R01–R08 with violating and boundary values (age 17/18/100/101, 29 Feb vs 30 Feb, province 00/01/52/53, signup on vs after the audit date), date parsing and categorical domains |
+| `test_pii.py` | PII detection in free text, redaction, pseudonymisation, masking, email/phone formats, k-anonymity |
+| `test_records.py` | Small DataFrame fixtures: each defect raises exactly one flag, exact and fuzzy duplicates, outlier thresholds, QA checklist PASS/FAIL |
+| `test_injected_defects.py` | End-to-end on the full dataset: all 5,040 injected defects detected with 100 % recall and precision per type, the 117 findings in the original UCI data, and module output identical to the published `reports/` |
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The end-to-end tests rebuild `data/generated/` with `src/build_dataset.py` if it is missing.
 
 ## Author
 

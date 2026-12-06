@@ -4,3 +4,4 @@ __pycache__/
 # Rebuilt deterministically by src/build_dataset.py / the notebook
 data/generated/
 data/processed/
+.pytest_cache/
